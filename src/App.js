@@ -1,24 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route } from "react-router-dom";
+import "./App.css";
+import SignupForm from "./LogIn&SignUp/SignUpForm";
+import LogInForm from "./LogIn&SignUp/LogInForm";
+import Profile from './patient/profile'
+import Appointments from "./doctor/appointments";
+import AddAppointment from "./patient/BockNewAppointmen"
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Routes>
+        <Route path="/" exact element={<SignupForm />} />
+        <Route path="/login" exact element={<LogInForm />} />
+        <Route path="/profile" exact element={<Profile/>} />
+        <Route path="/appointments" exact element={<Appointments/>} />
+        <Route path="/appointments" exact element={<Appointments/>} />
+        <Route path="/add-appointment" exact element={<AddAppointment/>} />
+      </Routes>
+    </>
   );
 }
 
